@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Firmware layout: parking_images/<SLOT_ID>/<seq>_<LOC>.jpg
+    match /parking_images/{slotId}/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+  }
+}
