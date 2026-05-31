@@ -3,23 +3,84 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-spark: #0ea5e9;
-  --color-asphalt-950: #0a0e12;
-  --color-asphalt-900: #11161d;
-  --color-asphalt-800: #1a2029;
-  --color-asphalt-700: #2a313d;
+
+  /* ── DARK THEME: deep navy-blue ── */
+  --color-bg-primary:    #050c1a;
+  --color-bg-secondary:  #081428;
+  --color-bg-surface:    #0d1e36;
+  --color-bg-elevated:   #112244;
+  --color-border:        rgba(100,160,255,0.12);
+  --color-border-strong: rgba(100,160,255,0.25);
+  --color-text-primary:  #e8f0ff;
+  --color-text-secondary:#8aaad4;
+  --color-text-muted:    #4a6a9a;
+  --color-accent:        #3b82f6;
+  --color-accent-glow:   rgba(59,130,246,0.35);
+  --color-accent-amber:  #f59e0b;
+  --color-success:       #10b981;
+  --color-danger:        #f43f5e;
+
+  /* ── LIGHT THEME: sky-blue ── */
+  --color-light-bg-primary:    #e8f4ff;
+  --color-light-bg-secondary:  #d0e9ff;
+  --color-light-bg-surface:    #ffffff;
+  --color-light-bg-elevated:   #f0f7ff;
+  --color-light-border:        rgba(59,130,246,0.18);
+  --color-light-border-strong: rgba(59,130,246,0.35);
+  --color-light-text-primary:  #0a1f3d;
+  --color-light-text-secondary:#2563a8;
+  --color-light-text-muted:    #5b8cc4;
+  --color-light-accent:        #2563eb;
+  --color-light-accent-glow:   rgba(37,99,235,0.2);
+
+  /* Shared */
+  --color-spark: #3b82f6;
   --color-stripe-amber: #f59e0b;
   --color-stripe-emerald: #10b981;
   --color-stripe-rose: #f43f5e;
 }
 
+/* ── CSS variables switchable by .dark class ── */
+:root {
+  --bg:          var(--color-light-bg-primary);
+  --bg-sec:      var(--color-light-bg-secondary);
+  --bg-surf:     var(--color-light-bg-surface);
+  --bg-elev:     var(--color-light-bg-elevated);
+  --bdr:         var(--color-light-border);
+  --bdr-s:       var(--color-light-border-strong);
+  --txt:         var(--color-light-text-primary);
+  --txt-sec:     var(--color-light-text-secondary);
+  --txt-muted:   var(--color-light-text-muted);
+  --accent:      var(--color-light-accent);
+  --accent-glow: var(--color-light-accent-glow);
+  --shell-bg:    #c8e0fa;
+  --star-color:  #2563eb;
+}
+
+.dark {
+  --bg:          var(--color-bg-primary);
+  --bg-sec:      var(--color-bg-secondary);
+  --bg-surf:     var(--color-bg-surface);
+  --bg-elev:     var(--color-bg-elevated);
+  --bdr:         var(--color-border);
+  --bdr-s:       var(--color-border-strong);
+  --txt:         var(--color-text-primary);
+  --txt-sec:     var(--color-text-secondary);
+  --txt-muted:   var(--color-text-muted);
+  --accent:      var(--color-accent);
+  --accent-glow: var(--color-accent-glow);
+  --shell-bg:    #050c1a;
+  --star-color:  #93c5fd;
+}
+
 @layer base {
-  html,
-  body,
-  #root {
-    @apply m-0 min-h-full w-full antialiased bg-slate-50 text-slate-900 dark:bg-asphalt-950 dark:text-slate-100;
+  html, body, #root {
+    @apply m-0 min-h-full w-full antialiased;
+    background-color: var(--bg);
+    color: var(--txt);
+    transition: background-color 0.4s ease, color 0.3s ease;
   }
 }
 
@@ -118,4 +179,12 @@ input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 30px transparent inset !important;
   transition: background-color 5000s ease-in-out 0s;
   -webkit-text-fill-color: inherit !important;
+}
+
+/* Hide scrollbar globally for space shell */
+main::-webkit-scrollbar { display: none; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
 }

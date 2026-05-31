@@ -472,8 +472,8 @@ export default function UserDashboard() {
   return (
     <PageTransition>
       <section className="pt-2">
-        <p className="text-xs tracking-[0.25em] text-amber-300">{USER_APP_NAME.toUpperCase()}</p>
-        <h1 className="text-3xl font-black text-white">{smartGreeting(userDoc?.name || user?.displayName || 'Driver', !!active)}</h1>
+        <p className="text-xs tracking-[0.25em] text-[var(--accent)]">{USER_APP_NAME.toUpperCase()}</p>
+        <h1 className="text-3xl font-black text-[var(--txt)]">{smartGreeting(userDoc?.name || user?.displayName || 'Boss', !!active)}</h1>
 
         {bookingBanner && (
           <div
@@ -498,24 +498,24 @@ export default function UserDashboard() {
             </button>
           </div>
         )}
-        <div className="mt-3 rounded-3xl border border-amber-300/20 bg-[#141b24] p-5">
+        <div className="mt-3 rounded-3xl border border-amber-300/20 bg-[var(--bg-surf)] p-5">
           {active ? (
             <>
               <p className="text-lg font-black text-emerald-300">🚗 Your car is parked</p>
-              <p className="text-xs text-slate-300">Entry: {istDateTime(active.entry_time)}</p>
+              <p className="text-xs text-[var(--txt-sec)]">Entry: {istDateTime(active.entry_time)}</p>
               <ParkingTimer
                 key={active.id || 'session-timer'}
                 entryTime={active.entry_time?.toDate?.() || active.entry_time}
               />
-              <Link to={`/user/receipt/${active.id}`} className="mt-3 inline-flex h-12 items-center rounded-xl bg-amber-300 px-4 font-bold text-black">
+              <Link to={`/user/receipt/${active.id}`} className="mt-3 inline-flex h-12 items-center rounded-xl bg-[var(--accent)] px-4 font-bold text-white">
                 View Details
               </Link>
             </>
           ) : (
             <>
-              <p className="text-base font-black text-white">Your car is not currently parked here</p>
-              <p className="text-xs text-slate-300">Last seen: {istDateTime(plateLastSeen?.processed_at || plateLastSeen?.upload_time)}</p>
-              <Link to="/user/history" className="mt-3 inline-flex h-12 items-center rounded-xl bg-amber-300 px-4 font-bold text-black">
+              <p className="text-base font-black text-[var(--txt)]">Your car is not currently parked here</p>
+              <p className="text-xs text-[var(--txt-sec)]">Last seen: {istDateTime(plateLastSeen?.processed_at || plateLastSeen?.upload_time)}</p>
+              <Link to="/user/history" className="mt-3 inline-flex h-12 items-center rounded-xl bg-[var(--accent)] px-4 font-bold text-white">
                 View History
               </Link>
             </>
@@ -561,10 +561,10 @@ export default function UserDashboard() {
             )}
             {logPlateNorm &&
               ['reserved', 'booked'].includes(String(activeReservation.status || '').toLowerCase()) && (
-                <p className="mt-2 rounded-lg border border-slate-600/50 bg-[#0d1219]/80 px-2 py-1.5 text-[11px] text-slate-200">
-                  <span className="text-slate-500">Live from </span>
+                <p className="mt-2 rounded-lg border border-[var(--bdr-s)]/50 bg-[var(--bg)]/80 px-2 py-1.5 text-[11px] text-[var(--txt-sec)]">
+                  <span className="text-[var(--txt-muted)]">Live from </span>
                   <span className="font-mono text-sky-300">parking_logs</span>
-                  <span className="text-slate-500">: </span>
+                  <span className="text-[var(--txt-muted)]">: </span>
                   <span className="font-mono font-bold text-amber-200">{logPlateNorm}</span>
                   {logPlateNorm === bookedPlateNorm ? (
                     <span className="text-emerald-400">
@@ -572,7 +572,7 @@ export default function UserDashboard() {
                       · matches your booked plate — check-in runs automatically (refresh if it stalls a few seconds)
                     </span>
                   ) : (
-                    <span className="text-slate-400"> · does not match your booking — use the vehicle you entered when booking</span>
+                    <span className="text-[var(--txt-muted)]"> · does not match your booking — use the vehicle you entered when booking</span>
                   )}
                 </p>
               )}
@@ -614,7 +614,7 @@ export default function UserDashboard() {
               <div className="mt-3 rounded-lg border border-amber-500/50 bg-amber-950/50 p-3">
                 <p className="text-sm font-bold text-amber-200">Is this your car?</p>
                 <p className="mt-1 text-xs text-amber-100/90">
-                  Camera read: <span className="font-mono font-bold text-white">{activeReservation.verification_seen_plate === 'NOPLATEFOUND' ? 'No plate detected' : activeReservation.verification_seen_plate}</span>
+                  Camera read: <span className="font-mono font-bold text-[var(--txt)]">{activeReservation.verification_seen_plate === 'NOPLATEFOUND' ? 'No plate detected' : activeReservation.verification_seen_plate}</span>
                 </p>
                 <div className="mt-3 flex gap-2">
                   <button
@@ -633,7 +633,7 @@ export default function UserDashboard() {
               </div>
             )}
             {slotSnap && (
-              <p className="mt-2 text-[10px] text-slate-400">
+              <p className="mt-2 text-[10px] text-[var(--txt-muted)]">
                 Bay hardware: LED {(slotSnap.esp_led_mode || slotSnap.hardware?.led_mode || '—').toString()} · capture{' '}
                 {slotSnap.esp_capture_enabled === false || slotSnap.hardware?.capture_enabled === false ? 'paused' : 'on'}
               </p>
@@ -662,20 +662,20 @@ export default function UserDashboard() {
 
         <div className="mt-3 grid gap-3 md:grid-cols-4">
           <div className={`rounded-xl border p-3 text-center ${walletBalance < 60 ? 'border-rose-500/50 bg-rose-950/30' : 'border-emerald-500/40 bg-emerald-950/20'}`}>
-            <p className="text-[10px] text-slate-400">Wallet Balance</p>
+            <p className="text-[10px] text-[var(--txt-muted)]">Wallet Balance</p>
             <p className={`text-2xl font-black ${walletBalance < 60 ? 'text-rose-300' : 'text-emerald-300'}`}>₹<AnimatedCounter value={Math.round(walletBalance)} /></p>
             {walletBalance < 60 && <p className="mt-1 text-[9px] text-rose-400">Min ₹60 to book</p>}
           </div>
-          <div className="rounded-xl border border-slate-700 bg-[#131922] p-3 text-center"><p className="text-[10px] text-slate-400">Total Visits This Month</p><p className="text-2xl font-black text-amber-200"><AnimatedCounter value={stats.visits} /></p></div>
-          <div className="rounded-xl border border-slate-700 bg-[#131922] p-3 text-center"><p className="text-[10px] text-slate-400">Total Spent</p><p className="text-2xl font-black text-amber-200"><AnimatedCounter value={Math.round(stats.spend)} prefix="₹" /></p></div>
-          <div className="rounded-xl border border-slate-700 bg-[#131922] p-3 text-center"><p className="text-[10px] text-slate-400">Average Duration</p><p className="text-2xl font-black text-amber-200"><AnimatedCounter value={stats.avg} suffix=" min" /></p></div>
+          <div className="rounded-xl border border-[var(--bdr-s)] bg-[var(--bg-sec)] p-3 text-center"><p className="text-[10px] text-[var(--txt-muted)]">Total Visits This Month</p><p className="text-2xl font-black text-[var(--accent)]"><AnimatedCounter value={stats.visits} /></p></div>
+          <div className="rounded-xl border border-[var(--bdr-s)] bg-[var(--bg-sec)] p-3 text-center"><p className="text-[10px] text-[var(--txt-muted)]">Total Spent</p><p className="text-2xl font-black text-[var(--accent)]"><AnimatedCounter value={Math.round(stats.spend)} prefix="₹" /></p></div>
+          <div className="rounded-xl border border-[var(--bdr-s)] bg-[var(--bg-sec)] p-3 text-center"><p className="text-[10px] text-[var(--txt-muted)]">Average Duration</p><p className="text-2xl font-black text-[var(--accent)]"><AnimatedCounter value={stats.avg} suffix=" min" /></p></div>
         </div>
 
-        <h2 className="mt-6 text-lg font-black text-amber-200">Book Available Slots</h2>
-        <p className="mt-1 max-w-xl text-xs text-slate-400">
+        <h2 className="mt-6 text-lg font-black text-[var(--accent)]">Book Available Slots</h2>
+        <p className="mt-1 max-w-xl text-xs text-[var(--txt-muted)]">
           Enter the vehicle number you will park (same plate the camera must read). One active hold per account (
           <span className="font-mono">reserved</span> or <span className="font-mono">arrived</span>).
-          Parking is charged at <span className="font-mono text-amber-300">₹30/hr</span> and auto-deducted from your wallet on exit.
+          Parking is charged at <span className="font-mono text-[var(--accent)]">₹30/hr</span> and auto-deducted from your wallet on exit.
         </p>
         {walletBalance < 60 && !hasActiveHold && (
           <div className="mt-2 max-w-xl rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
@@ -689,17 +689,17 @@ export default function UserDashboard() {
             cannot book, or you can book again — it no longer blocks new holds.
           </p>
         )}
-        <label className="mt-3 block max-w-sm text-xs font-bold text-slate-200">
+        <label className="mt-3 block max-w-sm text-xs font-bold text-[var(--txt-sec)]">
           Vehicle number
           <input
             value={bookingVehicle}
             onChange={(e) => setBookingVehicle(e.target.value.toUpperCase())}
             disabled={hasActiveHold}
             placeholder="e.g. KA01AB1234"
-            className="mt-1 w-full rounded-lg border border-slate-600 bg-[#0d1219] px-3 py-2 font-mono text-sm text-white outline-none ring-amber-400/40 focus:ring-2 disabled:opacity-50"
+            className="mt-1 w-full rounded-lg border border-[var(--bdr-s)] bg-[var(--bg)] px-3 py-2 font-mono text-sm text-white outline-none ring-amber-400/40 focus:ring-2 disabled:opacity-50"
           />
         </label>
-        <label className="mt-2 block max-w-sm text-xs font-bold text-slate-200">
+        <label className="mt-2 block max-w-sm text-xs font-bold text-[var(--txt-sec)]">
           Display message (optional)
           <input
             value={lcdMessage}
@@ -707,9 +707,9 @@ export default function UserDashboard() {
             disabled={hasActiveHold}
             maxLength={32}
             placeholder="e.g. Reserved for Indra"
-            className="mt-1 w-full rounded-lg border border-slate-600 bg-[#0d1219] px-3 py-2 text-sm text-white outline-none ring-amber-400/40 focus:ring-2 disabled:opacity-50"
+            className="mt-1 w-full rounded-lg border border-[var(--bdr-s)] bg-[var(--bg)] px-3 py-2 text-sm text-white outline-none ring-amber-400/40 focus:ring-2 disabled:opacity-50"
           />
-          <span className="mt-0.5 block text-[10px] text-slate-500">{lcdMessage.length}/32 chars • shown on the parking bay LCD screen</span>
+          <span className="mt-0.5 block text-[10px] text-[var(--txt-muted)]">{lcdMessage.length}/32 chars • shown on the parking bay LCD screen</span>
         </label>
         {pendingReservationId && (
           <p className="mt-2 text-xs font-semibold text-amber-200/90">Confirming with server…</p>
@@ -718,19 +718,19 @@ export default function UserDashboard() {
         {err && <p className="mt-2 text-xs text-rose-400">{err}</p>}
         <div className="mt-2 grid gap-3 pb-4 xl:grid-cols-2">
           {!availableSlots.length && (
-            <p className="col-span-full rounded-xl border border-slate-600 bg-[#131922] px-4 py-3 text-sm text-slate-300">
+            <p className="col-span-full rounded-xl border border-[var(--bdr-s)] bg-[var(--bg-sec)] px-4 py-3 text-sm text-[var(--txt-sec)]">
               No parking bays are listed yet. Ask an admin to add slots in the admin app (Slot manager), then refresh
               this page.
             </p>
           )}
           {availableSlots.map((s) => (
-            <div key={s.id} className="rounded-xl border border-slate-700 bg-[#131922] p-4">
-              <p className="font-bold text-white">{s.code || s.id} · {s.name || 'Parking Bay'}</p>
-              <p className="text-xs text-slate-300">{s.location?.label || 'Location set by admin'}{s.dist != null ? ` · ${s.dist.toFixed(2)} km away` : ''}</p>
-              <p className="mt-1 text-[11px] text-slate-400">
+            <div key={s.id} className="rounded-xl border border-[var(--bdr-s)] bg-[var(--bg-sec)] p-4">
+              <p className="font-bold text-[var(--txt)]">{s.code || s.id} · {s.name || 'Parking Bay'}</p>
+              <p className="text-xs text-[var(--txt-sec)]">{s.location?.label || 'Location set by admin'}{s.dist != null ? ` · ${s.dist.toFixed(2)} km away` : ''}</p>
+              <p className="mt-1 text-[11px] text-[var(--txt-muted)]">
                 Driver hold:{' '}
                 {s.booking?.status ? String(s.booking.status).toUpperCase() : 'OPEN (not reserved)'}{' '}
-                <span className="text-slate-500">· sensor occupancy is separate</span>
+                <span className="text-[var(--txt-muted)]">· sensor occupancy is separate</span>
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button
@@ -772,7 +772,7 @@ export default function UserDashboard() {
                       setErr(e?.message || 'Booking failed')
                     }
                   }}
-                  className="h-12 rounded-xl bg-amber-300 px-4 font-bold text-black disabled:cursor-not-allowed disabled:opacity-45"
+                  className="h-12 rounded-xl bg-[var(--accent)] px-4 font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   Book Slot
                 </button>
@@ -780,7 +780,7 @@ export default function UserDashboard() {
                   target="_blank"
                   rel="noreferrer"
                   href={typeof s.location?.lat === 'number' && typeof s.location?.lng === 'number' ? `https://www.google.com/maps/dir/?api=1&destination=${s.location.lat},${s.location.lng}` : 'https://maps.google.com'}
-                  className="inline-flex h-12 items-center rounded-xl border border-amber-300/40 px-4 text-amber-200"
+                  className="inline-flex h-12 items-center rounded-xl border border-[var(--accent)]/50 px-4 font-semibold text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors"
                 >
                   Open Maps
                 </a>
@@ -789,11 +789,11 @@ export default function UserDashboard() {
           ))}
         </div>
 
-        <h2 className="mt-6 text-lg font-black text-amber-200">Recent Activity</h2>
+        <h2 className="mt-6 text-lg font-black text-[var(--accent)]">Recent Activity</h2>
         <div className="mt-2 space-y-2">{recent.map((s) => <SessionCard key={s.id} s={s} />)}</div>
         <div className="mt-4 grid grid-cols-2 gap-2 md:max-w-xl">
-          <Link to="/user/vehicles" className="grid h-12 place-items-center rounded-xl border border-slate-600 bg-[#131922] font-bold text-slate-100">My Vehicles</Link>
-          <Link to="/user/live" className="grid h-12 place-items-center rounded-xl border border-slate-600 bg-[#131922] font-bold text-slate-100">Live Status</Link>
+          <Link to="/user/vehicles" className="grid h-12 place-items-center rounded-xl border border-[var(--bdr-s)] bg-[var(--bg-sec)] font-bold text-[var(--txt)]">My Vehicles</Link>
+          <Link to="/user/live" className="grid h-12 place-items-center rounded-xl border border-[var(--bdr-s)] bg-[var(--bg-sec)] font-bold text-[var(--txt)]">Live Status</Link>
         </div>
       </section>
     </PageTransition>
