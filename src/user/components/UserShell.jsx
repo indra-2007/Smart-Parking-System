@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { Outlet, NavLink } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
+import BottomNav from './BottomNav'
 import {
   HiOutlineHome, HiOutlineBell, HiOutlineClock,
   HiOutlineUser, HiOutlineTruck, HiOutlineSun, HiOutlineMoon,
@@ -65,13 +66,13 @@ export default function UserShell({ unread = 0 }) {
 
       {/* ── TOP NAV ── */}
       <header
-        className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 sm:px-10"
+        className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-10"
         style={{
           background: headerGrad,
           backdropFilter: 'blur(12px)',
           borderBottom: dark ? '1px solid rgba(100,160,255,0.12)' : '1px solid rgba(59,130,246,0.15)',
           transition: 'background 0.4s ease',
-          minHeight: '72px',
+          minHeight: 'var(--header-h)',
         }}
       >
         {/* Brand */}
@@ -85,11 +86,11 @@ export default function UserShell({ unread = 0 }) {
         </div>
 
         {/* Right nav */}
-        <nav className="flex items-center gap-5 sm:gap-7">
+        <nav className="flex items-center gap-3 sm:gap-5 md:gap-7">
           {TOP_NAV.map(item => (
             <NavLink key={item.to} to={item.to}
               className={({ isActive }) =>
-                `text-[13px] tracking-wide transition-all duration-200 ${isActive ? navLinkActive : navLinkIdle}`
+                `text-[11px] sm:text-[13px] tracking-wide transition-all duration-200 ${isActive ? navLinkActive : navLinkIdle}`
               }
             >{item.label}</NavLink>
           ))}
@@ -115,7 +116,7 @@ export default function UserShell({ unread = 0 }) {
       <div className="flex h-screen w-full">
         {/* Left icon sidebar */}
         <aside
-          className="relative z-20 flex w-14 shrink-0 flex-col items-center justify-center gap-4 py-24"
+          className="relative z-20 hidden w-14 shrink-0 md:flex flex-col items-center justify-center gap-4 py-24"
           style={{ borderRight: sidebarBdr, background: 'var(--bg)', transition: 'background 0.4s ease, border-color 0.4s ease' }}
         >
           {SIDE_NAV.map(({ to, icon: Icon, label }) => (
@@ -145,7 +146,7 @@ export default function UserShell({ unread = 0 }) {
         {/* Scrollable content */}
         <main
           ref={mainRef}
-          className="relative z-10 flex-1 overflow-y-auto pt-24 px-6 pb-12 lg:px-10 xl:px-14"
+          className="relative z-10 flex-1 overflow-y-auto pt-16 md:pt-24 px-4 pb-20 md:px-6 md:pb-12 lg:px-10 xl:px-14"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', background: 'var(--bg)', transition: 'background 0.4s ease' }}
         >
           <AnimatePresence mode="wait">
@@ -153,6 +154,15 @@ export default function UserShell({ unread = 0 }) {
           </AnimatePresence>
         </main>
       </div>
+
+      {/* Mobile bottom navigation */}
+      <BottomNav unread={unread} />
+
+      {/* CSS custom property for responsive header height */}
+      <style>{`
+        :root { --header-h: 56px; }
+        @media (min-width: 768px) { :root { --header-h: 72px; } }
+      `}</style>
     </div>
   )
 }

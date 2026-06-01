@@ -64,7 +64,7 @@ export default function HistoryDrawer({ plate, onClose, onSelectDoc }) {
   return (
     <div className="modal-backdrop fixed inset-0 z-40" onClick={onClose}>
       <aside
-        className="drawer-panel absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-slate-200/70 bg-white shadow-2xl dark:border-slate-600/50 dark:bg-asphalt-900"
+        className="drawer-panel absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-slate-200/70 bg-white shadow-2xl dark:border-slate-600/50 dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-200/60 px-4 py-3 dark:border-slate-700/50">
@@ -96,7 +96,7 @@ export default function HistoryDrawer({ plate, onClose, onSelectDoc }) {
                 return (
                   <li key={r.id} className="relative mb-4 last:mb-0">
                     <span
-                      className="absolute -left-1.5 top-1.5 h-2.5 w-2.5 -translate-x-[0.2rem] rounded-full bg-sky-500 ring-4 ring-white dark:bg-sky-400 dark:ring-asphalt-900"
+                      className="absolute -left-1.5 top-1.5 h-2.5 w-2.5 -translate-x-[0.2rem] rounded-full bg-sky-500 ring-4 ring-white dark:bg-sky-400 dark:ring-slate-900"
                     />
                     <div className="ml-1 flex cursor-pointer gap-2 rounded-lg border border-transparent p-2 transition hover:border-slate-200 hover:bg-slate-50/80 dark:hover:border-slate-600 dark:hover:bg-slate-800/50">
                       <button

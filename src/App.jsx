@@ -26,7 +26,7 @@ function ClientParkingRealtimeSync() {
 function PrivateRoute({ children }) {
   const { isAuthed, loading } = useAuth()
   if (loading) {
-    return <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-500 dark:bg-asphalt-950">…</div>
+    return <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-500 dark:bg-slate-950">…</div>
   }
   if (!isAuthed) {
     return <Navigate to="/login" replace />

@@ -130,15 +130,15 @@ export default function ParkingControl() {
       <Navbar />
       <div className="mx-auto max-w-6xl space-y-4 px-3 py-4 sm:px-4">
         <p className="text-center text-[10px] text-slate-500">{user?.email}</p>
-        <h1 className="font-['Outfit',sans-serif] text-xl font-black text-amber-200">Bay control &amp; verification</h1>
-        <p className="text-xs text-slate-400">
+        <h1 className="font-['Outfit',sans-serif] text-xl font-black text-slate-900 dark:text-amber-200">Bay control &amp; verification</h1>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
           Live view of bookings, verification (matches <span className="font-mono">parking_logs</span> vs booked plate),
           latest OCR plate per bay, ESP LED / capture, and timers.
         </p>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-700/80 bg-slate-900/40">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white dark:border-slate-700/80 dark:bg-slate-900/40">
           <table className="w-full min-w-[1000px] border-collapse text-left text-xs">
-            <thead className="border-b border-slate-600/80 bg-slate-900/80 text-[10px] uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500 dark:border-slate-600/80 dark:bg-slate-900/80">
               <tr>
                 <th className="px-3 py-2">Slot</th>
                 <th className="px-3 py-2">Bay state</th>
@@ -151,7 +151,7 @@ export default function ParkingControl() {
                 <th className="px-3 py-2">Sensor / last log</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-700/60">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-700/60">
               {slots
                 .filter((s) => s.active !== false)
                 .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.code).localeCompare(String(b.code)))
@@ -182,10 +182,10 @@ export default function ParkingControl() {
                   const left = untilMs > 0 ? Math.max(0, untilMs - tick) : null
                   const untilDate = untilMs > 0 ? new Date(untilMs) : null
                   return (
-                    <tr key={s.id} className="hover:bg-slate-800/40">
-                      <td className="px-3 py-2 font-mono font-bold text-sky-200">{code}</td>
+                    <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td className="px-3 py-2 font-mono font-bold text-sky-700 dark:text-sky-200">{code}</td>
                       <td className="px-3 py-2">{String(b.status || 'available').toUpperCase()}</td>
-                      <td className="px-3 py-2 text-slate-300">
+                      <td className="px-3 py-2 text-slate-700 dark:text-slate-300">
                         {untilDate && left != null ? (
                           <div className="space-y-0.5">
                             <div className="font-mono text-sm font-black text-amber-200 tabular-nums">
@@ -199,7 +199,7 @@ export default function ParkingControl() {
                           '—'
                         )}
                       </td>
-                      <td className="px-3 py-2 font-mono text-amber-100/90">{r?.vehicle_plate || '—'}</td>
+                      <td className="px-3 py-2 font-mono text-amber-800 dark:text-amber-100/90">{r?.vehicle_plate || '—'}</td>
                       <td className="px-3 py-2">
                         <div className="font-mono text-sky-200/90">{logPlate || '—'}</div>
                         {logRow?.id && <div className="text-[9px] text-slate-500">log {logRow.id}</div>}
@@ -228,7 +228,7 @@ export default function ParkingControl() {
                       </td>
                       <td className="px-3 py-2 font-mono">{String(led)}</td>
                       <td className="px-3 py-2 font-mono">{cap}</td>
-                      <td className="px-3 py-2 text-slate-400">
+                      <td className="px-3 py-2 text-slate-500 dark:text-slate-400">
                         <div className="font-mono text-[10px]">{s.device_id || '—'}</div>
                         {hw.last_log_id && <div className="text-[10px]">log: {hw.last_log_id}</div>}
                       </td>

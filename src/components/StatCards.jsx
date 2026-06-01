@@ -27,7 +27,7 @@ const RateCard = ({ value }) => {
   const n = useAnimatedNumber(typeof value === 'number' && !Number.isNaN(value) ? Math.min(100, value) : 0)
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-violet-50/90 to-white p-4 shadow-sm dark:border-slate-700/60 dark:from-violet-500/20 dark:to-asphalt-800`}
+      className={`relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-violet-50/90 to-white p-4 shadow-sm dark:border-slate-700/60 dark:from-violet-500/20 dark:to-slate-800`}
     >
       <p className="text-xs font-medium uppercase tracking-wide text-slate-600/90 dark:text-slate-300/80">
         Detection rate
@@ -48,20 +48,20 @@ export default function StatCards({ total, today, ratePct, cameras, loading }) {
         title="Total detections"
         subtitle="All time in parking_logs"
         value={total}
-        accent="from-cyan-50/90 to-white dark:from-cyan-500/20 dark:to-asphalt-800"
+        accent="from-cyan-50/90 to-white dark:from-cyan-500/20 dark:to-slate-800"
       />
       <Card
         title="Today's detections"
         subtitle="Local day window"
         value={today}
-        accent="from-emerald-50/90 to-white dark:from-emerald-500/20 dark:to-asphalt-800"
+        accent="from-emerald-50/90 to-white dark:from-emerald-500/20 dark:to-slate-800"
       />
       <RateCard value={ratePct} />
       <Card
         title="Active cameras"
         subtitle="Unique device_ids seen today"
         value={cameras}
-        accent="from-amber-50/90 to-white dark:from-amber-500/15 dark:to-asphalt-800"
+        accent="from-amber-50/90 to-white dark:from-amber-500/15 dark:to-slate-800"
       />
       {loading && (
         <div className="col-span-full flex items-center justify-center text-xs text-slate-500">

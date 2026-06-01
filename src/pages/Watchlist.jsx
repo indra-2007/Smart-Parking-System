@@ -66,7 +66,7 @@ export default function Watchlist() {
       <div className="mx-auto w-full max-w-3xl px-4 py-6">
       <div className="mb-3">
         <h1 className="font-['Outfit',sans-serif] text-2xl font-extrabold text-slate-900 dark:text-slate-100">Watchlist</h1>
-        <p className="text-sm text-slate-500">Vehicles to surface a live alert and sound in the main deck.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Vehicles to surface a live alert and sound in the main deck.</p>
       </div>
       <form onSubmit={add} className="mb-6 space-y-3 rounded-2xl border border-rose-200/30 bg-rose-50/40 p-4 dark:border-rose-500/20 dark:bg-rose-500/5">
         <h2 className="text-sm font-bold text-rose-900/90 dark:text-rose-100/90">Add a plate</h2>
@@ -93,7 +93,7 @@ export default function Watchlist() {
         </button>
       </form>
       <ul className="space-y-2">
-        {items.length === 0 && <p className="text-sm text-slate-500">The watch list is clear.</p>}
+        {items.length === 0 && <p className="text-sm text-slate-500 dark:text-slate-400">The watch list is clear.</p>}
         {items.map((it) => (
           <li
             key={it.id}
@@ -101,7 +101,7 @@ export default function Watchlist() {
           >
             <div>
               <p className="font-mono text-base font-extrabold text-slate-900 dark:text-slate-100">{it.plate}</p>
-              <p className="text-xs text-slate-500">{it.reason} · {it.by}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{it.reason} · {it.by}</p>
             </div>
             <button
               type="button"

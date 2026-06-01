@@ -246,9 +246,9 @@ export default function LotIntelligence() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-600/50 bg-slate-900 p-3"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-600/50 dark:bg-slate-900"
           >
-            <h3 className="text-sm font-bold">Log {modal.id}</h3>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Log {modal.id}</h3>
             {modal.data?.image_url && (
               <img
                 className="mt-2 max-h-64 w-full object-contain"
@@ -256,10 +256,10 @@ export default function LotIntelligence() {
                 alt="preview"
               />
             )}
-            <pre className="mt-1 max-w-full overflow-x-auto text-[8px] text-slate-400">
+            <pre className="mt-1 max-w-full overflow-x-auto text-[8px] text-slate-500 dark:text-slate-400">
               {JSON.stringify(modal.data, null, 0)}
             </pre>
-            <button type="button" onClick={() => setModal(null)} className="mt-2 text-sky-400">Close</button>
+            <button type="button" onClick={() => setModal(null)} className="mt-2 text-sky-600 dark:text-sky-400">Close</button>
           </div>
         </div>
       )}

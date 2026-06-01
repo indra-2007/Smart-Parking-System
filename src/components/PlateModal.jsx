@@ -79,7 +79,7 @@ export default function PlateModal({ open, onClose, row, isAdmin, onSaveSuccess 
       onClick={onClose}
     >
       <div
-        className="modal-panel relative w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-2xl dark:border-slate-600/50 dark:bg-asphalt-900"
+        className="modal-panel relative w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-2xl dark:border-slate-600/50 dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal

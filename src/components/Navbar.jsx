@@ -91,7 +91,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="border-b border-slate-200/60 bg-white/80 backdrop-blur dark:border-slate-700/80 dark:bg-asphalt-900/90">
+    <header className="border-b border-slate-200/60 bg-white/80 backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/90">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-600 text-lg font-bold text-white shadow-sm shadow-sky-500/20 dark:bg-sky-500">

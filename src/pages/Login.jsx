@@ -39,7 +39,7 @@ export default function Login() {
         {mode === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode'}
       </button>
       
-      <div className="w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200/60 bg-white shadow-2xl shadow-sky-900/10 transition-colors dark:border-slate-700 dark:bg-asphalt-900 dark:shadow-black/50">
+      <div className="w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200/60 bg-white shadow-2xl shadow-sky-900/10 transition-colors dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/50">
         <div className="bg-gradient-to-br from-sky-500 to-indigo-600 px-8 py-10 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xNSkiLz48L3N2Zz4=')] opacity-50" />
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-white/20 text-4xl font-black text-white shadow-inner backdrop-blur-sm relative z-10 border border-white/30">P</div>
@@ -53,7 +53,7 @@ export default function Login() {
               <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Email Address</label>
               <input
                 type="email"
-                className="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-asphalt-800 dark:text-slate-100 dark:focus:border-sky-500 placeholder-slate-400 dark:placeholder-slate-500"
+                className="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-500 placeholder-slate-400 dark:placeholder-slate-500"
                 autoComplete="email"
                 placeholder="admin@smartpark.com"
                 value={email}
@@ -64,7 +64,7 @@ export default function Login() {
               <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Password</label>
               <input
                 type="password"
-                className="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-asphalt-800 dark:text-slate-100 dark:focus:border-sky-500 placeholder-slate-400 dark:placeholder-slate-500"
+                className="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-500 placeholder-slate-400 dark:placeholder-slate-500"
                 autoComplete="current-password"
                 placeholder="••••••••"
                 value={password}

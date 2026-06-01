@@ -278,20 +278,20 @@ export default function TheftDetection() {
       <Navbar />
       <div className="mx-auto max-w-5xl space-y-6 px-3 py-6 sm:px-4">
         <div>
-          <h1 className="font-['Outfit',sans-serif] text-2xl font-black text-amber-200">
+          <h1 className="font-['Outfit',sans-serif] text-2xl font-black text-slate-900 dark:text-amber-200">
             🛡️ Theft Detection
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             VL53L0X TOF sensor tamper detection + heartbeat watchdog. Arm a parking bay to detect unauthorized movement of the device.
           </p>
         </div>
 
         {/* ── Slot selector ── */}
-        <div className="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4">
-          <label className="text-xs font-bold text-slate-300">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700/70 dark:bg-slate-900/60">
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
             Select parking bay
             <select
-              className="mt-1 block w-full max-w-sm rounded-lg border border-slate-600 bg-slate-800 px-3 py-2.5 text-sm font-mono text-white"
+              className="mt-1 block w-full max-w-sm rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-mono text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
               value={selectedSlotId}
               onChange={(e) => { setSelectedSlotId(e.target.value); setMsg('') }}
             >
@@ -331,8 +331,8 @@ export default function TheftDetection() {
             )}
 
             {/* ── Live status + heartbeat ── */}
-            <div className="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4">
-              <h2 className="text-sm font-bold text-slate-300">Live Status</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700/70 dark:bg-slate-900/60">
+              <h2 className="text-sm font-bold text-slate-700 dark:text-slate-300">Live Status</h2>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <StatusBadge status={currentStatus} />
                 <span className="text-xs text-slate-500">
@@ -363,15 +363,15 @@ export default function TheftDetection() {
             </div>
 
             {/* ── Baseline calibration ── */}
-            <div className="rounded-2xl border border-cyan-800/50 bg-slate-900/60 p-4">
-              <h2 className="text-sm font-bold text-cyan-300">📐 TOF Baseline</h2>
+            <div className="rounded-2xl border border-cyan-200 bg-white p-4 dark:border-cyan-800/50 dark:bg-slate-900/60">
+              <h2 className="text-sm font-bold text-cyan-700 dark:text-cyan-300">📐 TOF Baseline</h2>
               <p className="mt-0.5 text-[11px] text-slate-500">
                 The ESP32 measures the resting distance to the wall/floor. Theft detection flags deviations from this baseline.
               </p>
 
-              <div className="mt-3 rounded-lg border border-slate-700/50 bg-slate-800/40 px-3 py-2">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Current baseline</p>
-                <p className="mt-1 font-mono text-lg font-black text-amber-200">
+              <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700/50 dark:bg-slate-800/40">
+                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Current baseline</p>
+                <p className="mt-1 font-mono text-lg font-black text-amber-700 dark:text-amber-200">
                   {td.baseline_mm != null && td.baseline_mm > 0 ? `${td.baseline_mm} mm` : 'Not calibrated'}
                 </p>
                 {td.calibrated_at && (
@@ -393,8 +393,8 @@ export default function TheftDetection() {
             </div>
 
             {/* ── Arming controls ── */}
-            <div className="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4">
-              <h2 className="text-sm font-bold text-slate-300">Arming Controls</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700/70 dark:bg-slate-900/60">
+              <h2 className="text-sm font-bold text-slate-700 dark:text-slate-300">Arming Controls</h2>
 
               {isOccupied && (
                 <div className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
@@ -407,7 +407,7 @@ export default function TheftDetection() {
                   <label className="text-xs font-semibold text-slate-400">
                     Sensitivity preset
                     <select
-                      className="mt-1 block w-full rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-white"
+                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                       value={manualOverride ? 'custom' : preset}
                       onChange={(e) => {
                         if (e.target.value === 'custom') {
@@ -427,7 +427,7 @@ export default function TheftDetection() {
                 </div>
 
                 <div className="flex items-end">
-                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-600 bg-slate-800/60 px-3 py-2 text-xs font-bold text-slate-200">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-200">
                     <input
                       type="checkbox"
                       checked={manualOverride}
@@ -441,31 +441,31 @@ export default function TheftDetection() {
 
               {manualOverride && (
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                  <label className="text-xs font-semibold text-slate-400">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                     Tamper deviation (mm)
                     <input
                       type="number" step="10" min="50" max="1000"
                       value={tamperDev}
                       onChange={(e) => setTamperDev(parseInt(e.target.value) || 200)}
-                      className="mt-1 block w-full rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-mono text-white"
+                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                     />
                   </label>
-                  <label className="text-xs font-semibold text-slate-400">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                     Erratic threshold (mm stddev)
                     <input
                       type="number" step="10" min="20" max="500"
                       value={erraticThresh}
                       onChange={(e) => setErraticThresh(parseInt(e.target.value) || 150)}
-                      className="mt-1 block w-full rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-mono text-white"
+                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                     />
                   </label>
-                  <label className="text-xs font-semibold text-slate-400">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                     Trigger duration (ms)
                     <input
                       type="number" step="500" min="500" max="10000"
                       value={triggerDuration}
                       onChange={(e) => setTriggerDuration(parseInt(e.target.value) || 2000)}
-                      className="mt-1 block w-full rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-mono text-white"
+                      className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                     />
                   </label>
                 </div>
@@ -498,8 +498,8 @@ export default function TheftDetection() {
             </div>
 
             {/* ── Alert history ── */}
-            <div className="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4">
-              <h2 className="text-sm font-bold text-slate-300">Alert History</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700/70 dark:bg-slate-900/60">
+              <h2 className="text-sm font-bold text-slate-700 dark:text-slate-300">Alert History</h2>
               <p className="mt-0.5 text-[11px] text-slate-500">
                 Past theft alerts for slot {selectedSlot.code || selectedSlotId}. Data from <code className="font-mono text-[10px] text-sky-400">theft_alerts</code> collection.
               </p>
@@ -557,9 +557,9 @@ export default function TheftDetection() {
         )}
 
         {!selectedSlotId && (
-          <div className="rounded-2xl border border-slate-700/50 bg-slate-900/30 px-6 py-12 text-center">
+          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center dark:border-slate-700/50 dark:bg-slate-900/30">
             <p className="text-lg font-bold text-slate-500">Select a parking bay above to begin</p>
-            <p className="mt-1 text-xs text-slate-600">You can arm, disarm, calibrate baseline, and view alert history per slot.</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-600">You can arm, disarm, calibrate baseline, and view alert history per slot.</p>
           </div>
         )}
       </div>
